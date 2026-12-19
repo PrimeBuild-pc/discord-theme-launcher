@@ -148,7 +148,7 @@ Not automatically. Automatic setup supports Windows x64 with the stable per-user
 
 <h2 id="how-it-works">How it works</h2>
 
-Theme Studio compiles your design into scoped CSS for the chosen servers and chats, previews it, and only writes after you confirm. Every apply is backed up, so a failure restores the previous state.
+Theme Studio compiles your design into scoped CSS for the chosen servers and chats, previews it, and only writes after you confirm. Every apply is backed up. If writing the theme fails, the snapshot is restored automatically. If Discord does not reopen afterwards, restore the earlier setup manually from Recovery.
 
 ```mermaid
 flowchart TD
@@ -163,8 +163,9 @@ flowchart TD
     H --> I["Write the theme file atomically"]
     I --> J["Reopen Discord and wait for its window"]
     J --> K["Theme loaded by Vencord"]
-    I -. "on failure" .-> L["Restore the snapshot"]
-    K -. "any time" .-> M["Restore an earlier setup from Recovery"]
+    I -. "write fails" .-> L["Restore the snapshot automatically"]
+    J -. "Discord does not reopen" .-> M
+    K -. "any time" .-> M["Restore an earlier setup manually from Recovery"]
 ```
 
 <h2 id="contributing">Contributing</h2>
