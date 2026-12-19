@@ -146,6 +146,28 @@ No. It does not fetch private messages, and it needs no login or token. For DM t
 Not automatically. Automatic setup supports Windows x64 with the stable per-user Discord installation and the default Vencord profile. Discord updates can also change theme selectors; see [compatibility](docs/COMPATIBILITY.md).
 </details>
 
+<h2 id="how-it-works">How it works</h2>
+
+Theme Studio compiles your design into scoped CSS for the chosen servers and chats, previews it, and only writes after you confirm. Every apply is backed up. If writing the theme fails, the snapshot is restored automatically. If Discord does not reopen afterwards, restore the earlier setup manually from Recovery.
+
+```mermaid
+flowchart TD
+    A["Theme Studio editor: server, style, artwork"] --> C
+    B["Import BetterDiscord CSS"] --> A
+    C["Compile: one scoped theme per selected server or chat"] --> D["Live preview"]
+    D --> E{"Confirm apply"}
+    E -- "no" --> A
+    E -- "yes" --> F["Validate the Discord client"]
+    F --> G["Stop Discord, set up Vencord if you opted in"]
+    G --> H["Snapshot managed theme files"]
+    H --> I["Write the theme file atomically"]
+    I --> J["Reopen Discord and wait for its window"]
+    J --> K["Theme loaded by Vencord"]
+    I -. "write fails" .-> L["Restore the snapshot automatically"]
+    J -. "Discord does not reopen" .-> M
+    K -. "any time" .-> M["Restore an earlier setup manually from Recovery"]
+```
+
 <h2 id="contributing">Contributing</h2>
 
 **Report a bug:** [open an issue](https://github.com/PrimeBuild-pc/discord-theme-launcher/issues) with the app version, Windows/Discord variant, reproduction steps and expected behavior. Use synthetic conversations in screenshots and omit account data.
